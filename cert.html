@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إصدار شهادة — دولة التلاوة</title>
+<base href="/t/">
+<meta name="theme-color" content="#0C2A18">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FAF3E0;--gold:#B78B37;--green:#0C2A18;--ink:#241E12;--muted:#6E6450;--bad:#8A3B2E}
+*{box-sizing:border-box}
+body{margin:0;background:#EFE6CF;color:var(--ink);font-family:'Tajawal',sans-serif;-webkit-font-smoothing:antialiased}
+.bar{background:var(--green);color:#E8DBB4;padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.bar .t{font-weight:700;font-size:15px}
+.bar a{color:#E8DBB4;font-size:12.5px;text-decoration:none;border:1px solid rgba(232,219,180,.4);padding:6px 11px;border-radius:9px}
+.layout{display:flex;gap:16px;padding:16px;align-items:flex-start;max-width:1500px;margin:0 auto}
+.panel{flex:0 0 320px;background:#FFFDF7;border:1px solid #E6DCC0;border-radius:14px;padding:16px;position:sticky;top:16px}
+.panel h2{font-size:14px;color:var(--green);margin:0 0 10px}
+label{display:block;font-size:11.5px;color:var(--muted);margin:10px 0 4px}
+input,select{width:100%;font-family:'Tajawal',sans-serif;font-size:14px;padding:8px 10px;border:1.5px solid #E2D3AC;border-radius:9px;background:#fff;color:var(--green);outline:none}
+.hint{font-size:11px;color:#8d8367;margin-top:5px;line-height:1.7}
+.actions{display:flex;gap:8px;margin-top:14px}
+button{font-family:'Tajawal',sans-serif;font-weight:700;font-size:13.5px;padding:10px 14px;border:0;border-radius:10px;cursor:pointer;background:linear-gradient(180deg,#12402A,#0C2A18);color:#F7EFDA;flex:1}
+button.ghost{background:#fff;color:var(--green);border:1.5px solid #E2D3AC}
+button:disabled{opacity:.45;cursor:default}
+.stage{flex:1;min-width:0}
+.scaler{width:100%}
+.holder{transform-origin:top center}
+.sheet{width:1287px;height:909px;position:relative;background:#FAF3E0;overflow:hidden;direction:rtl}
+.sheet .bg{position:absolute;left:0;top:0;width:1287px;height:909px;display:block}
+.ov{position:absolute}
+#cover{left:98px;top:56px;width:158px;height:84px;background:#FAF3E0}
+#qrbox{left:109px;top:70px;width:54px;height:54px;background:#fff}
+#qrbox img{width:54px;height:54px;display:block}
+#qlab{left:170px;top:68px;font-size:12px;color:#7a6f55;white-space:nowrap}
+#qnum{left:170px;top:87px;font-size:15px;font-weight:700;color:#1e4034;direction:ltr;text-align:left;white-space:nowrap}
+#ccode{left:170px;top:109px;font-size:10.5px;color:#8a7f63;direction:ltr;text-align:left;white-space:nowrap;letter-spacing:.5px}
+#namebox{left:325px;top:384px;width:640px;text-align:center}
+#namebox .val{display:block;font-family:'Amiri',serif;font-weight:700;font-size:46px;line-height:1.15;color:#0C2A18;white-space:nowrap;overflow:hidden;padding-bottom:6px}
+.f{font-size:22px;color:#1d180c;text-align:center;white-space:nowrap;overflow:hidden}
+#f1v{left:760px;top:612px;width:150px}
+#f2v{left:570px;top:612px;width:150px}
+#f3v{left:320px;top:612px;width:150px}
+#fdatev{left:550px;top:770px;width:240px}
+@media print{
+  @page{size:297mm 210mm;margin:0}
+  html,body{background:#fff;margin:0;padding:0}
+  body{zoom:0.87219}
+  .bar,.panel,.hint{display:none!important}
+  .layout{display:block;padding:0;margin:0;max-width:none}
+  .stage,.scaler,.holder{display:block;margin:0;padding:0}
+  .holder{transform:none!important;height:auto!important}
+  .sheet{width:1287px;height:909px}
+}
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="t">إصدار شهادة — دولة التلاوة · دار تحفيظ القرآن الكريم</div>
+  <a href="index.html">صفحة التحقق</a>
+</div>
+
+<div class="layout">
+  <section class="panel">
+    <h2>بيانات الشهادة</h2>
+
+    <label for="tpl">نوع الشهادة</label>
+    <select id="tpl">
+      <option value="62">شهادة تقدير</option>
+      <option value="63">شهادة إتمام جزء</option>
+    </select>
+
+    <label for="center">المركز</label>
+    <select id="center"></select>
+
+    <label for="student">اسم الطالب</label>
+    <input id="student" type="text" value="عبد الرحمن محمود السيد">
+
+    <label for="f1l">حفظ / الجزء</label>
+    <input id="f1" type="text" value="القرآن الكريم كاملًا">
+
+    <label for="f2l">التقدير</label>
+    <input id="f2" type="text" value="ممتاز">
+
+    <label for="f3l">الفصل / التاريخ</label>
+    <input id="f3" type="text" value="الفصل الأول ٢٠٢٦">
+
+    <label for="date">التاريخ</label>
+    <input id="date" type="text" value="٢٧ ديسمبر ٢٠٢٦">
+
+    <label for="num">رقم الشهادة</label>
+    <input id="num" type="text" dir="ltr" value="05-0001">
+    <div class="hint" id="numHint">الصيغة: NN-MMMM — NN نوع الكراسة، MMMM المسلسل.</div>
+
+    <div class="actions">
+      <button id="make">اعرض الشهادة</button>
+      <button id="print" class="ghost" disabled>اطبع / PDF</button>
+    </div>
+    <div class="hint hint-print">الشهادة A4 أفقي. في الطبع اختاري «A4» و«أفقي» و«الهوامش: بلا».</div>
+  </section>
+
+  <section class="stage">
+    <div class="scaler" id="scaler">
+      <div class="holder" id="holder">
+        <div class="sheet" id="sheet">
+          <img class="bg" id="bgimg" src="assets/wb/cert62.svg" alt="">
+          <div class="ov" id="cover"></div>
+          <div class="ov" id="qrbox"></div>
+          <div class="ov" id="qlab">رقم الشهادة</div>
+          <div class="ov" id="qnum">05-0001</div>
+          <div class="ov" id="ccode">ALX-014</div>
+          <div class="ov" id="namebox"><span class="val" id="nameval">اسم الطالب</span></div>
+          <div class="ov f" id="f1v"></div>
+          <div class="ov f" id="f2v"></div>
+          <div class="ov f" id="f3v"></div>
+          <div class="ov f" id="fdatev"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script src="qrcode.js"></script>
+<script>
+(function(){
+  var $ = function(s){ return document.querySelector(s); };
+  var BASE = location.href.replace(/[^\/]*$/, '');
+  var CENTERS = { 'ALX-014': 'مركز النور لتحفيظ القرآن الكريم', 'CAI-002': 'مركز البيان لتحفيظ القرآن الكريم' };
+  var REG = null;
+
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function pad(n,w){ n = String(n); while(n.length < w) n = '0' + n; return n; }
+
+  function qrSvg(text, size){
+    var q = qrcode(0, 'M'); q.addData(text); q.make();
+    var n = q.getModuleCount(), d = '', s = size / n;
+    for(var r=0;r<n;r++) for(var c=0;c<n;c++) if(q.isDark(r,c)) d += 'M'+c+' '+r+'h1v1h-1z';
+    return 'data:image/svg+xml;utf8,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="'+size+'" height="'+size+'" viewBox="0 0 '+n+' '+n+'" shape-rendering="crispEdges"><rect width="'+n+'" height="'+n+'" fill="#fff"/><path d="'+d+'" fill="#0C2A18"/></svg>');
+  }
+
+  function fitName(){
+    var el = $('#nameval'), box = $('#namebox');
+    el.style.fontSize = '46px';
+    var size = 46;
+    while(el.scrollWidth > box.clientWidth + 1 && size > 20){ size -= 1; el.style.fontSize = size + 'px'; }
+  }
+
+  function render(){
+    var tpl = $('#tpl').value;
+    var center = $('#center').value || 'ALX-014';
+    var num = ($('#num').value || '05-0001').trim();
+    $('#bgimg').src = 'assets/wb/cert' + tpl + '.svg';
+    $('#qnum').textContent = num;
+    $('#ccode').textContent = center;
+    $('#nameval').textContent = $('#student').value || '';
+    $('#f1v').textContent = $('#f1').value || '';
+    $('#f2v').textContent = $('#f2').value || '';
+    $('#f3v').textContent = $('#f3').value || '';
+    $('#fdatev').textContent = $('#date').value || '';
+    var url = 'https://nextdigital-eg.github.io/t/' + center + '/' + num;
+    $('#qrbox').innerHTML = '<img alt="QR" src="' + qrSvg(url, 54) + '">';
+    fitName();
+    scaleSheet();
+    $('#print').disabled = false;
+  }
+
+  function scaleSheet(){
+    var sc = $('#scaler'), holder = $('#holder');
+    var s = sc.clientWidth / 1287;
+    holder.style.transform = 'scale(' + s + ')';
+    holder.style.height = (909 * s) + 'px';
+  }
+
+  function fillCenters(){
+    var sel = $('#center');
+    Object.keys(CENTERS).forEach(function(code){
+      var o = document.createElement('option');
+      o.value = code; o.textContent = code + ' — ' + CENTERS[code];
+      sel.appendChild(o);
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function(){
+    fillCenters();
+    $('#make').addEventListener('click', render);
+    $('#print').addEventListener('click', function(){ window.print(); });
+    ['student','f1','f2','f3','date','num','tpl'].forEach(function(id){
+      $('#'+id).addEventListener('input', function(){ if(!$('#print').disabled) render(); });
+    });
+    window.addEventListener('resize', scaleSheet);
+    var qp = new URLSearchParams(location.search);
+    if(qp.get('center')) $('#center').value = qp.get('center');
+    ['student','f1','f2','f3','date','num'].forEach(function(k){ if(qp.get(k)) $('#'+k).value = qp.get(k); });
+    if(qp.get('tpl')) $('#tpl').value = qp.get('tpl');
+    render();
+  });
+})();
+</script>
+</body>
+</html>
