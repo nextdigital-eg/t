@@ -71,9 +71,13 @@ tr.rev td{color:#8A3B2E;text-decoration:line-through}
 @media print{
   @page{size:297mm 210mm;margin:0}
   body{background:#fff;zoom:0.87219}
-  .bar,.tabs,.warn,.noprint,.card.panel{display:none!important}
+  .bar,.tabs,.warn,.noprint{display:none!important}
   .wrap{padding:0;max-width:none}
   .card{border:0;padding:0;margin:0;box-shadow:none;background:transparent}
+  #tab-log,#tab-center,#login{display:none!important}
+  #tab-issue > *:not(#sheetbox){display:none!important}
+  .vcard{width:1287px!important;height:909px!important;margin:0!important;border-radius:0!important;box-shadow:none!important}
+  .vsheet{transform:none!important}
   .vcard{box-shadow:none;border-radius:0;margin:0}
 }
 </style>
@@ -266,6 +270,8 @@ tr.rev td{color:#8A3B2E;text-decoration:line-through}
     }
   }
   window.addEventListener('resize', fitVs);
+  window.addEventListener('beforeprint', fitVs);
+  window.addEventListener('afterprint', fitVs);
 
   function login(){
     var code = ($('#lcode').value||'').trim().toUpperCase();
@@ -291,6 +297,7 @@ tr.rev td{color:#8A3B2E;text-decoration:line-through}
     if(d.centers[S.center]){ $('#cname').value = d.centers[S.center].name; $('#ccity').value = d.centers[S.center].city; }
     if(!$('#date').value) $('#date').value = new Date().toISOString().slice(0,10);
     renderLog();
+    preview();
   }
 
   function formRec(serial){
@@ -316,7 +323,9 @@ tr.rev td{color:#8A3B2E;text-decoration:line-through}
   function preview(){
     var serial = $('#issued').dataset.serial || '0000';
     var rec = formRec(serial);
-    $('#sheetbox').innerHTML = sheetHtml(rec);
+    $('#sheetbox').innerHTML = sheetHtml(rec) + (serial === '0000'
+      ? '<p class="sub noprint" style="text-align:center;margin:6px 0 0">دي معاينة — الرقم النهائي بيطلع لما تدوس «أصدر رقم».</p>' : '');
+    $('#print').disabled = false;
     fitVs();
   }
 
@@ -368,6 +377,10 @@ tr.rev td{color:#8A3B2E;text-decoration:line-through}
     $('#preview').addEventListener('click', preview);
     $('#print').addEventListener('click', function(){ window.print(); });
     $('#q').addEventListener('input', renderLog);
+    ['student','program','grade','term','date','kind'].forEach(function(id){
+      $('#'+id).addEventListener('input', function(){ if(!$('#issued').dataset.serial) preview(); });
+      $('#'+id).addEventListener('change', function(){ if(!$('#issued').dataset.serial) preview(); });
+    });
     $('#savecenter').addEventListener('click', function(){
       var d = store(); d.centers = d.centers || {};
       d.centers[S.center] = { name: $('#cname').value, city: $('#ccity').value };
