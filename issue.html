@@ -73,13 +73,13 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .fields .g{flex:1;text-align:center}
 .fields .g .lbl{font-family:'Amiri';font-size:20px;color:#4F6168;letter-spacing:.4px;line-height:26px;margin-bottom:4px}
 .fields .g .val{border-bottom:2.2px solid #C9A867;padding:0 8px 5px;font-family:'Amiri';font-size:27px;color:#1d180c;line-height:1.35;white-space:nowrap;overflow:hidden}
-.foot{position:absolute;left:330px;right:140px;top:768px;display:flex;gap:120px;align-items:flex-end}
+.foot{position:absolute;left:330px;right:140px;top:752px;display:flex;gap:120px;align-items:flex-end}
 .foot .g{text-align:center}
 .foot .g.date{flex:0 0 300px}
 .foot .g.sig{flex:1}
 .foot .val{border-bottom:2.2px solid #5b5b4f;padding:0 8px 6px;font-family:'Amiri';font-size:24px;color:#241E12;white-space:nowrap}
 .foot .lbl{font-family:'Amiri';font-size:19px;color:#4F6168;letter-spacing:1.3px;margin-top:7px}
-.seal{position:absolute;left:140px;top:706px;width:120px;height:120px}
+.seal{position:absolute;left:140px;top:690px;width:120px;height:120px}
 .qrbox{position:absolute;left:88px;top:56px;width:82px;height:82px;background:#fff;border:1px solid #ded7c6}
 .qrbox svg{position:absolute;left:7px;top:7px;width:68px;height:68px;display:block}
 .qlabel{position:absolute;left:180px;top:68px;width:60px;text-align:left;font-family:'Amiri';font-size:13px;letter-spacing:.5px;color:#9a8a63;white-space:nowrap;line-height:17px}
@@ -190,11 +190,13 @@ button:disabled{opacity:.45;cursor:not-allowed}
   $('#barLogo').src = LOGO_URI;
 
   var AR_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  var AR_D = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  function arNum(n){ return String(n).replace(/[0-9]/g, function(c){ return AR_D[+c]; }); }
   function fmtDate(iso){
     if(!iso) return '';
     var p = String(iso).split('-'); if(p.length!==3) return iso;
     var d = new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));
-    return d.getUTCDate()+' '+AR_MONTHS[d.getUTCMonth()]+' '+d.getUTCFullYear();
+    return arNum(d.getUTCDate())+' '+AR_MONTHS[d.getUTCMonth()]+' '+arNum(d.getUTCFullYear());
   }
   function pad(n,w){ n=String(n); while(n.length<w) n='0'+n; return n; }
   function serialOf(id){
@@ -240,19 +242,19 @@ button:disabled{opacity:.45;cursor:not-allowed}
 
   function sealSvg(){
     var cx=200, cy=766, R=50, p=[];
-    p.push('<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="none" stroke="#B78B37" stroke-width="1.7"/>');
-    p.push('<circle cx="'+cx+'" cy="'+cy+'" r="'+(R-9.5)+'" fill="none" stroke="#BC9450" stroke-width="1.4"/>');
+    p.push('<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="none" stroke="#A87B2C" stroke-width="2.2"/>');
+    p.push('<circle cx="'+cx+'" cy="'+cy+'" r="'+(R-9.5)+'" fill="none" stroke="#B08033" stroke-width="1.9"/>');
     for(var i=0;i<44;i++){
       var a = 2*Math.PI*i/44;
-      p.push('<line x1="'+(cx+(R-9.5)*Math.cos(a)).toFixed(1)+'" y1="'+(cy+(R-9.5)*Math.sin(a)).toFixed(1)+'" x2="'+(cx+R*Math.cos(a)).toFixed(1)+'" y2="'+(cy+R*Math.sin(a)).toFixed(1)+'" stroke="#BC9450" stroke-width="1.2"/>');
+      p.push('<line x1="'+(cx+(R-9.5)*Math.cos(a)).toFixed(1)+'" y1="'+(cy+(R-9.5)*Math.sin(a)).toFixed(1)+'" x2="'+(cx+R*Math.cos(a)).toFixed(1)+'" y2="'+(cy+R*Math.sin(a)).toFixed(1)+'" stroke="#B08033" stroke-width="1.6"/>');
     }
-    p.push('<circle cx="'+cx+'" cy="'+cy+'" r="'+(R-13)+'" fill="none" stroke="#B09A6C" stroke-width="1.3"/>');
-    p.push('<circle cx="'+cx+'" cy="'+cy+'" r="'+(R-16.5)+'" fill="none" stroke="#B09A6C" stroke-width="1"/>');
-    p.push('<circle cx="'+cx+'" cy="'+cy+'" r="'+(R-19)+'" fill="#D5D2C7" opacity="0.32"/>');
-    p.push('<g fill="none" stroke="#9a9a8d" stroke-width="1.3" opacity="0.75" stroke-linecap="round">'
+    p.push('<circle cx="'+cx+'" cy="'+cy+'" r="'+(R-13)+'" fill="none" stroke="#9A7F45" stroke-width="1.7"/>');
+    p.push('<circle cx="'+cx+'" cy="'+cy+'" r="'+(R-16.5)+'" fill="none" stroke="#9A7F45" stroke-width="1.4"/>');
+    p.push('<circle cx="'+cx+'" cy="'+cy+'" r="'+(R-19)+'" fill="#D8CFB8" opacity="0.5"/>');
+    p.push('<g fill="none" stroke="#7E7355" stroke-width="1.6" opacity="0.95" stroke-linecap="round">'
       + '<path d="M'+(cx-13)+' '+(cy-3)+' C '+(cx-7)+' '+(cy-13)+', '+(cx+3)+' '+(cy-15)+', '+(cx+7)+' '+(cy-8)+' C '+(cx+9)+' '+(cy-3)+', '+(cx+3)+' '+(cy-1)+', '+(cx+1)+' '+(cy-5)+'"/>'
       + '<path d="M'+(cx-15)+' '+(cy-1)+' C '+(cx-5)+' '+cy+', '+(cx+5)+' '+(cy+2)+', '+(cx+12)+' '+(cy-2)+'"/></g>');
-    p.push('<text x="'+cx+'" y="'+(cy+16)+'" text-anchor="middle" font-family="Amiri" font-size="12.5" fill="#8f8560" opacity="0.9">المدير</text>');
+    p.push('<text x="'+cx+'" y="'+(cy+16)+'" text-anchor="middle" font-family="Amiri" font-size="13" fill="#6F6440">المدير</text>');
     return '<svg class="seal" viewBox="'+(cx-60)+' '+(cy-60)+' 120 120" xmlns="http://www.w3.org/2000/svg">'+p.join('')+'</svg>';
   }
 
@@ -282,7 +284,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
       + '</div>'
       + '<div class="foot">'
       +   '<div class="g sig"><div class="val">&nbsp;</div><div class="lbl">توقيع المشرف</div></div>'
-      +   '<div class="g date"><div class="val">'+esc(fmtDate(d.date))+'</div><div class="lbl">التاريخ</div></div>'
+      +   '<div class="g date"><div class="val" dir="rtl">'+esc(fmtDate(d.date))+'</div><div class="lbl">التاريخ</div></div>'
       + '</div>'
       + sealSvg()
       + '<div class="qrbox">'+qrSvg(verifyUrl)+'</div>'
