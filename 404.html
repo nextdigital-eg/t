@@ -357,7 +357,14 @@ footer .mark svg{width:13px;height:13px}
     var seg = location.pathname.split('/').filter(Boolean);
     if(seg.length >= 2){
       var last = decodeURIComponent(seg[seg.length - 1]);
-      if(last && last.indexOf('.') === -1) return last;
+      if(last && last.indexOf('.') === -1){
+        // new scheme: /t/<CENTER>/<NN-MMMM> -> keep the center with the serial
+        if(/^\d{2}-\d{4}$/.test(last) && seg.length >= 3){
+          var c = decodeURIComponent(seg[seg.length - 2]);
+          if(/^[A-Za-z]{2,4}-\d{2,4}$/.test(c)) return c + '/' + last;
+        }
+        return last;
+      }
     }
     return '';
   }
