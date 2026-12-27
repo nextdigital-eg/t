@@ -203,13 +203,15 @@ footer .mark svg{width:13px;height:13px}
   function norm(s){ return String(s||'').toUpperCase().replace(/[\s\u200f\u200e]/g,''); }
   function key(s){ return norm(s).replace(/[^A-Z0-9]/g,''); }
 
+  var AR_D = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  function arNum(n){ return String(n).replace(/[0-9]/g, function(c){ return AR_D[+c]; }); }
   function fmtDate(iso){
     if(!iso) return '';
     var p = String(iso).split('-');
     if(p.length !== 3) return esc(iso);
     var d = new Date(Date.UTC(+p[0], +p[1]-1, +p[2]));
     var ar = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
-    return d.getUTCDate() + ' ' + ar[d.getUTCMonth()] + ' ' + d.getUTCFullYear();
+    return arNum(d.getUTCDate()) + ' ' + ar[d.getUTCMonth()] + ' ' + arNum(d.getUTCFullYear());
   }
 
   function lookup(raw){
@@ -271,7 +273,7 @@ footer .mark svg{width:13px;height:13px}
     h += '<div class="sealrow">'+SEAL
       + '<div class="txt"><b>'+(revoked ? 'سُحبت هذه الشهادة من السجل' : 'تم التحقق من السجل الرسمي')+'</b>'
       + 'رقم التحقق: <span dir="ltr" style="font-family:Cairo,sans-serif">'+esc(rec.id)+'</span>'
-      + (rec.issued ? '<span class="verified-at">صادرة من المنصة · '+esc(rec.issued)+'</span>' : '')
+      + (rec.issued ? '<span class="verified-at">صادرة من المنصة · '+esc(fmtDate(rec.issued))+'</span>' : '')
       + '</div></div>';
     h += '</div>';
     return h;
