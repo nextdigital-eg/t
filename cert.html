@@ -27,8 +27,8 @@ button{font-family:'Tajawal',sans-serif;font-weight:700;font-size:13.5px;padding
 button.ghost{background:#fff;color:var(--green);border:1.5px solid #E2D3AC}
 button:disabled{opacity:.45;cursor:default}
 .stage{flex:1;min-width:0}
-.scaler{width:100%}
-.holder{transform-origin:top center}
+.scaler{width:100%;overflow:hidden;position:relative}
+.holder{position:absolute;top:0;right:0;width:1287px;height:909px;transform-origin:top right}
 .sheet{width:1287px;height:909px;position:relative;background:#FAF3E0;overflow:hidden;direction:rtl}
 .sheet .bg{position:absolute;left:0;top:0;width:1287px;height:909px;display:block}
 .ov{position:absolute}
@@ -45,6 +45,14 @@ button:disabled{opacity:.45;cursor:default}
 #f2v{left:570px;top:612px;width:150px}
 #f3v{left:320px;top:612px;width:150px}
 #fdatev{left:550px;top:770px;width:240px}
+@media (max-width: 900px){
+  body{overflow-x:hidden}
+  .layout{flex-direction:column;padding:10px;gap:12px}
+  .stage,.scaler{overflow:hidden;max-width:100%}
+  .panel{flex:1 1 auto;width:100%;position:static}
+  .stage{width:100%}
+  .panel .row{flex-wrap:wrap}
+}
 @media print{
   @page{size:297mm 210mm;margin:0}
   html,body{background:#fff;margin:0;padding:0}
@@ -52,7 +60,8 @@ button:disabled{opacity:.45;cursor:default}
   .bar,.panel,.hint{display:none!important}
   .layout{display:block;padding:0;margin:0;max-width:none}
   .stage,.scaler,.holder{display:block;margin:0;padding:0}
-  .holder{transform:none!important;height:auto!important}
+  .scaler{overflow:visible!important;height:auto!important;position:static!important}
+  .holder{position:static!important;transform:none!important;width:1287px!important;height:909px!important}
   .sheet{width:1287px;height:909px}
 }
 </style>
@@ -165,14 +174,19 @@ button:disabled{opacity:.45;cursor:default}
     $('#qrbox').innerHTML = '<img alt="QR" src="' + qrSvg(url, 54) + '">';
     fitName();
     scaleSheet();
+    if(window.innerWidth <= 900 && window.__didShow){
+      var st = document.querySelector('.stage');
+      if(st) st.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+    window.__didShow = true;
     $('#print').disabled = false;
   }
 
   function scaleSheet(){
     var sc = $('#scaler'), holder = $('#holder');
-    var s = sc.clientWidth / 1287;
+    var s = Math.max(0.05, sc.clientWidth / 1287);
     holder.style.transform = 'scale(' + s + ')';
-    holder.style.height = (909 * s) + 'px';
+    sc.style.height = (909 * s) + 'px';
   }
 
   function fillCenters(){
@@ -192,6 +206,8 @@ button:disabled{opacity:.45;cursor:default}
       $('#'+id).addEventListener('input', function(){ if(!$('#print').disabled) render(); });
     });
     window.addEventListener('resize', scaleSheet);
+    window.addEventListener('orientationchange', function(){ setTimeout(scaleSheet, 250); });
+    setTimeout(scaleSheet, 300);
     var qp = new URLSearchParams(location.search);
     if(qp.get('center')) $('#center').value = qp.get('center');
     ['student','f1','f2','f3','date','num'].forEach(function(k){ if(qp.get(k)) $('#'+k).value = qp.get(k); });
