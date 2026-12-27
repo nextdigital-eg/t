@@ -173,10 +173,10 @@ footer .mark svg{width:13px;height:13px}
     <p class="hint">اكتب رقم الشهادة المطبوع عليها، أو امسح رمز الـQR الموجود على الشهادة أو غلاف الكراسة.</p>
     <form id="f" autocomplete="off">
       <input id="q" type="text" inputmode="latin" spellcheck="false" autocapitalize="characters"
-             placeholder="ALX-014-C-0001" aria-label="رقم الشهادة">
+             placeholder="ALX-014/01-0001" aria-label="رقم الشهادة">
       <button type="submit">تحقّق</button>
     </form>
-    <p class="formnote">الرقم بيبدأ بكود المركز.<br>شهادة: <span class="code" dir="ltr">ALX-014-C-0001</span><br>كراسة: <span class="code" dir="ltr">ALX-014-NB-0001</span></p>
+    <p class="formnote">الرقم بيبدأ بكود المركز.<br>شهادة: <span class="code" dir="ltr">ALX-014/05-0001</span><br>كراسة: <span class="code" dir="ltr">ALX-014/01-0001</span></p>
   </section>
 
   <div id="result" aria-live="polite"></div>
@@ -221,6 +221,12 @@ footer .mark svg{width:13px;height:13px}
     for(var i=0;i<lists.length;i++){
       for(var j=0;j<lists[i].length;j++){
         if(key(lists[i][j].id) === k) return lists[i][j];
+      }
+    }
+    /* أرقام قديمة بصيغة تانية -> الرقم الجديد */
+    if(REG.legacy){
+      for(var oldId in REG.legacy){
+        if(key(oldId) === k) return lookup(REG.legacy[oldId]);
       }
     }
     return null;
@@ -288,11 +294,11 @@ footer .mark svg{width:13px;height:13px}
     h += '<p class="statement">كراسة صادرة من المنصة ومسجّلة برقمها التسلسلي تحت المركز.</p>';
     h += '<dl class="fields">';
     h += field('المركز', c ? c.name : rec.center, 'wide', rec.center);
-    h += field('المستوى', rec.level);
+    h += field('نوع الكراسة', rec.type_name || rec.level);
+    h += field('الرقم', rec.serial || '', 'wide num');
     h += field('الفصل', rec.term);
     h += field('تاريخ الإصدار', fmtDate(rec.date));
     h += field('الكمية في الدفعة', rec.batch_size ? String(rec.batch_size) : '');
-    h += field('الرقم التسلسلي', rec.id, 'wide num');
     h += '</dl>';
     h += '<div class="sealrow">'+SEAL
       + '<div class="txt"><b>كراسة أصلية من المنصة</b>'
@@ -345,8 +351,9 @@ footer .mark svg{width:13px;height:13px}
     if(REG_ERR){ box.innerHTML = renderError(REG_ERR); return; }
     var rec = lookup(q);
     if(!rec){ box.innerHTML = renderEmpty(q); return; }
-    if(rec.status === 'revoked' && rec.id.indexOf('-NB-') === -1){ box.innerHTML = renderCertificate(rec); return; }
-    if(rec.id.indexOf('-NB-') > -1){ box.innerHTML = renderNotebook(rec); return; }
+    var isNb = (rec.kind === 'notebook') || rec.id.indexOf('-NB-') > -1;
+    if(rec.status === 'revoked' && !isNb){ box.innerHTML = renderCertificate(rec); return; }
+    if(isNb){ box.innerHTML = renderNotebook(rec); return; }
     box.innerHTML = renderCertificate(rec);
   }
 
