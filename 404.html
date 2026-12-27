@@ -156,6 +156,30 @@ footer .mark svg{width:13px;height:13px}
   .fields .f{padding:10px 12px}
 }
 @media (prefers-reduced-motion:reduce){.card{animation:none}}
+
+/* --- بطاقة الشهادة بالتصميم المعتمد (نفس ورقة cert.html) --- */
+.vcard{position:relative;width:100%;overflow:hidden;border-radius:14px;background:#FAF3E0;margin:10px 0 12px;box-shadow:0 16px 34px -26px rgba(12,42,24,.6)}
+.vsheet{position:absolute;top:0;right:0;width:1287px;height:909px;transform-origin:top right;direction:rtl}
+.vsheet .bg{position:absolute;left:0;top:0;width:1287px;height:909px;display:block}
+.vsheet .ov{position:absolute}
+.vs-cover{left:98px;top:56px;width:158px;height:84px;background:#FAF3E0}
+.vs-qr{left:109px;top:70px;width:54px;height:54px;background:#fff}
+.vs-qr img{width:54px;height:54px;display:block}
+.vs-qlab{left:170px;top:68px;font-size:12px;color:#7a6f55;white-space:nowrap}
+.vs-qnum{left:170px;top:87px;font-size:15px;font-weight:700;color:#1e4034;direction:ltr;text-align:left;white-space:nowrap}
+.vs-ccode{left:170px;top:109px;font-size:10.5px;color:#8a7f63;direction:ltr;text-align:left;white-space:nowrap;letter-spacing:.5px}
+.vs-name{left:325px;top:384px;width:640px;text-align:center}
+.vs-name span{display:block;font-family:'Amiri',serif;font-weight:700;font-size:46px;line-height:1.15;color:#0C2A18;white-space:nowrap;overflow:hidden;padding-bottom:6px}
+.vs-f{font-size:22px;color:#1d180c;text-align:center;white-space:nowrap;overflow:hidden}
+.vs-f1{left:760px;top:612px;width:150px}
+.vs-f2{left:570px;top:612px;width:150px}
+.vs-f3{left:320px;top:612px;width:150px}
+.vs-date{left:550px;top:770px;width:240px}
+.vcard.revoked .vsheet{filter:grayscale(.6) opacity(.8)}
+.vstamp{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:5}
+.vstamp b{font-family:'Cairo',sans-serif;font-size:150px;line-height:1;color:rgba(138,59,46,.38);border:14px solid rgba(138,59,46,.38);border-radius:26px;padding:8px 46px;transform:rotate(-14deg)}
+.vnote{font-size:12.5px;color:#6E6450;text-align:center;margin:0 0 6px;line-height:1.8}
+.vnote b{color:#0C2A18}
 </style>
 </head>
 <body>
@@ -190,6 +214,7 @@ footer .mark svg{width:13px;height:13px}
   </footer>
 </div>
 
+<script src="qrcode.js"></script>
 <script>
 (function(){
   var REG = null, REG_ERR = null;
@@ -262,28 +287,56 @@ footer .mark svg{width:13px;height:13px}
   function renderCertificate(rec){
     var c = center(rec.center);
     var revoked = (rec.status === 'revoked');
+    var parts = String(rec.id).split('-');
+    var serial = rec.serial || parts.slice(-2).join('-');
+    var url = 'https://nextdigital-eg.github.io/t/' + rec.center + '/' + serial;
     var h = '<div class="card">';
     h += revoked ? pill('warn','شهادة ملغاة','') : pill('ok','شهادة موثّقة ومعتمدة', I_OK);
-    h += '<h2 class="ctitle"><span class="t1">شهادة تقدير</span><span class="t2">CERTIFICATE OF MEMORIZATION</span></h2>';
-    h += '<div class="ornament"><i></i><b></b><i></i></div>';
-    h += '<p class="student">'+esc(rec.student || '—')+'</p>';
-    h += '<p class="statement">'+(rec.statement ? esc(rec.statement) : 'تُمنح هذه الشهادة تقديرًا لإتمامه حفظ كتاب الله، واجتيازه اختبار التسميع.')+'</p>';
-    h += '<dl class="fields">';
-    h += field('المركز', c ? c.name : rec.center, 'wide', rec.center);
-    h += field('حفظ', rec.program);
-    h += field('التقدير', rec.grade);
-    h += field('الفصل', rec.term);
-    h += field('تاريخ الإتمام', fmtDate(rec.date));
-    h += field('رقم الشهادة', rec.id, 'wide num');
-    h += '</dl>';
-    h += '<div class="sealrow">'+SEAL
-      + '<div class="txt"><b>'+(revoked ? 'سُحبت هذه الشهادة من السجل' : 'تم التحقق من السجل الرسمي')+'</b>'
-      + 'رقم التحقق: <span dir="ltr" style="font-family:Cairo,sans-serif">'+esc(rec.id)+'</span>'
-      + (rec.issued ? '<span class="verified-at">صادرة من المنصة · '+esc(fmtDate(rec.issued))+'</span>' : '')
-      + '</div></div>';
+    h += '<div class="vcard'+(revoked?' revoked':'')+'" id="vcard"><div class="vsheet" id="vsheet">'
+      + '<img class="bg" alt="" src="assets/wb/cert' + (rec.template === '63' ? '63' : '62') + '.svg">'
+      + '<div class="ov vs-cover"></div>'
+      + '<div class="ov vs-qr"><img alt="QR" src="' + qrSvg(url,54) + '"></div>'
+      + '<div class="ov vs-qlab">رقم الشهادة</div>'
+      + '<div class="ov vs-qnum">' + esc(serial) + '</div>'
+      + '<div class="ov vs-ccode">' + esc(rec.center) + '</div>'
+      + '<div class="ov vs-name"><span>' + esc(rec.student || '') + '</span></div>'
+      + '<div class="ov vs-f vs-f1">' + esc(rec.program || '') + '</div>'
+      + '<div class="ov vs-f vs-f2">' + esc(rec.grade || '') + '</div>'
+      + '<div class="ov vs-f vs-f3">' + esc(rec.term || '') + '</div>'
+      + '<div class="ov vs-f vs-date">' + fmtDate(rec.date) + '</div>'
+      + '</div>'
+      + (revoked ? '<div class="vstamp"><b>ملغاة</b></div>' : '')
+      + '</div>';
+    h += '<p class="vnote">' + (revoked ? '<b>سُحبت هذه الشهادة من السجل</b> — ' : '')
+      + 'رقم التحقق: <span dir="ltr" style="font-family:Cairo,sans-serif">' + esc(rec.center + '/' + serial) + '</span>'
+      + (c ? ' · ' + esc(c.name) : '')
+      + (rec.issued ? '<br>صادرة من المنصة · ' + esc(fmtDate(rec.issued)) : '')
+      + '</p>';
     h += '</div>';
     return h;
   }
+
+  function qrSvg(text, size){
+    var q = qrcode(0,'M'); q.addData(text); q.make();
+    var n = q.getModuleCount(), d = '', s = size/n;
+    for(var r=0;r<n;r++) for(var c=0;c<n;c++) if(q.isDark(r,c)) d += 'M'+c+' '+r+'h1v1h-1z';
+    return 'data:image/svg+xml;utf8,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="'+size+'" height="'+size+'" viewBox="0 0 '+n+' '+n+'" shape-rendering="crispEdges"><rect width="'+n+'" height="'+n+'" fill="#fff"/><path d="'+d+'" fill="#0C2A18"/></svg>');
+  }
+  function fitVs(){
+    var c = document.querySelector('.vcard'); if(!c) return;
+    var sh = c.querySelector('.vsheet'); if(!sh) return;
+    var s = Math.max(0.08, c.clientWidth / 1287);
+    sh.style.transform = 'scale(' + s + ')';
+    c.style.height = (909 * s) + 'px';
+    var nm = c.querySelector('.vs-name span');
+    if(nm){
+      nm.style.fontSize = '46px';
+      var box = c.querySelector('.vs-name'), size = 46;
+      while(nm.scrollWidth > box.clientWidth + 1 && size > 20){ size -= 1; nm.style.fontSize = size + 'px'; }
+    }
+  }
+  window.addEventListener('resize', fitVs);
 
   function renderNotebook(rec){
     var c = center(rec.center);
@@ -352,9 +405,9 @@ footer .mark svg{width:13px;height:13px}
     var rec = lookup(q);
     if(!rec){ box.innerHTML = renderEmpty(q); return; }
     var isNb = (rec.kind === 'notebook') || rec.id.indexOf('-NB-') > -1;
-    if(rec.status === 'revoked' && !isNb){ box.innerHTML = renderCertificate(rec); return; }
+    if(rec.status === 'revoked' && !isNb){ box.innerHTML = renderCertificate(rec); fitVs(); return; }
     if(isNb){ box.innerHTML = renderNotebook(rec); return; }
-    box.innerHTML = renderCertificate(rec);
+    box.innerHTML = renderCertificate(rec); fitVs();
   }
 
   function fromUrl(){
