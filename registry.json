@@ -3,10 +3,9 @@
     "name": "أكاديمية دولة التلاوة",
     "academy": "أكاديمية دولة التلاوة",
     "schema": 1,
-    "updated": "2026-12-27",
-    "note": "السجل الرسمي — فاضي من بيانات التجربة. أول شهادة حقيقية تبدأ من 05-0001 وأول كراسة من 01-0001.",
-    "numbering": "NN-MMMM · NN = نوع الكراسة/الشهادة · سيريال لكل مركز ولكل نوع",
-    "cleaned": "2026-12-27"
+    "updated": "2026-12-28",
+    "note": "سجل تجريبي للعرض — كل السجلات معلَّمة isDemo وبتظهر عليها علامة «نسخة تجريبية للعرض» في صفحة التحقق.",
+    "numbering": "NN-MMMM · NN = نوع الكراسة/الشهادة · سيريال لكل مركز ولكل نوع"
   },
   "centers": {
     "ALX-014": {
@@ -20,8 +19,58 @@
       "since": "2026-12-10"
     }
   },
-  "certificates": [],
-  "notebooks": [],
+  "certificates": [
+    {
+      "id": "ALX-014-05-0001",
+      "center": "ALX-014",
+      "serial": "05-0001",
+      "student": "طالب تجريبي",
+      "program": "القرآن الكريم كاملًا",
+      "grade": "ممتاز",
+      "term": "الفصل الأول ٢٠٢٦",
+      "date": "2026-12-28",
+      "issued": "2026-12-28",
+      "status": "valid",
+      "kind": "certificate",
+      "type": "05",
+      "template": "62",
+      "isDemo": true
+    },
+    {
+      "id": "ALX-014-05-0003",
+      "center": "ALX-014",
+      "serial": "05-0003",
+      "student": "طالب تجريبي",
+      "program": "القرآن الكريم كاملًا",
+      "grade": "ممتاز",
+      "term": "الفصل الأول ٢٠٢٦",
+      "date": "2026-12-28",
+      "issued": "2026-12-28",
+      "status": "revoked",
+      "kind": "certificate",
+      "type": "05",
+      "template": "62",
+      "isDemo": true
+    }
+  ],
+  "notebooks": [
+    {
+      "id": "ALX-014-01-0001",
+      "center": "ALX-014",
+      "serial": "01-0001",
+      "student": "طالب تجريبي",
+      "type_name": "كراسة المتابعة",
+      "term": "الفصل الأول ٢٠٢٦",
+      "date": "2026-12-28",
+      "issued": "2026-12-28",
+      "batch_size": 50,
+      "status": "valid",
+      "kind": "notebook",
+      "type": "01",
+      "template": "62",
+      "isDemo": true
+    }
+  ],
   "legacy": {
     "ALX-014-NB-0001": "ALX-014-01-0001",
     "CAI-002-NB-0001": "CAI-002-01-0001"
